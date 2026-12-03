@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>READY GEN 基因檢測報名</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* layout: one phone-width column; cream header, white cards, deep-green sticky action bar */
+  :root{
+    --cream:#F8E9DB; --green:#1C4233; --sage:#EAF2EC; --leaf:#6FA27F;
+    --ink:#1F2D27; --mute:#6B7A73; --line:#D9E3DC; --paper:#FFFFFF; --bg:#F4F6F3; --warn:#B4452F;
+    --font:'Titillium Web','Noto Sans TC',-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
+  }
+  [hidden]{display:none!important}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6}
+  .wrap{max-width:480px;margin:0 auto;padding-bottom:112px;background:var(--bg);min-height:100vh}
+  header{background:var(--cream);padding:22px 20px 26px;position:relative;overflow:hidden}
+  header svg.dna{position:absolute;right:-18px;top:-10px;width:150px;height:190px;opacity:.55}
+  .eyebrow{font-size:13px;letter-spacing:.14em;color:var(--green);opacity:.75}
+  h1{margin:8px 0 2px;font-size:30px;line-height:1.25;font-weight:700;color:var(--green);letter-spacing:.02em}
+  .sub{font-size:14px;color:var(--green);letter-spacing:.06em}
+  .price{background:var(--green);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+  .price .l{font-size:14px;opacity:.85}
+  .price .r{font-weight:700;font-size:30px;letter-spacing:.01em}
+  .price .r small{font-size:14px;font-weight:600;margin-right:4px}
+  .facts{display:flex;background:var(--sage);padding:12px 20px;gap:0}
+  .facts div{flex:1;font-size:13.5px;color:var(--green);font-weight:500;text-align:center;border-left:1px solid var(--line)}
+  .facts div:first-child{border-left:0;text-align:left}
+  .facts div:last-child{text-align:right}
+  .secret{margin:16px 16px 0;padding:14px 16px;border-radius:14px;background:#FFF4EF;border:1px solid #F1CFC3;display:flex;gap:12px;align-items:flex-start}
+  .secret svg{flex:none;width:26px;height:26px;margin-top:2px}
+  .secret b{display:block;color:var(--warn);font-size:15px}
+  .secret span{font-size:13.5px;color:#7A4A3D}
+  section{margin:16px 16px 0;background:var(--paper);border-radius:18px;padding:18px 16px 20px;box-shadow:0 1px 2px rgba(28,66,51,.06)}
+  .step{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .step i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}
+  .step h2{margin:0;font-size:18px;color:var(--green)}
+  .step em{font-style:normal;margin-left:auto;font-size:12.5px;color:var(--mute)}
+  .gifts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .gift{position:relative;border:2px solid var(--line);border-radius:14px;background:#fff;padding:8px 8px 10px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+  .gift img{width:100%;height:118px;object-fit:contain;display:block;mix-blend-mode:multiply}
+  .gift .tag{position:absolute;left:8px;top:8px;font-size:11.5px;padding:1px 8px;border-radius:99px;background:var(--sage);color:var(--green);font-weight:500}
+  .gift .nm{font-weight:700;font-size:15px;margin-top:4px}
+  .gift .ds{font-size:12px;color:var(--mute);line-height:1.4;min-height:34px}
+  .gift .ck{position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:#fff}
+  .gift[aria-pressed="true"]{border-color:var(--green);background:var(--sage)}
+  .gift[aria-pressed="true"] .ck{border-color:var(--green);background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+  .pick2{margin-top:12px;padding:12px;border-radius:14px;background:var(--sage)}
+  .pick2 p{margin:0 0 8px;font-size:13.5px;color:var(--green);font-weight:500}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg button,.pay button{font:inherit;font-size:14.5px;font-weight:500;padding:11px 8px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;line-height:1.35}
+  .seg button[aria-pressed="true"],.pay button[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:#fff}
+  label.f{display:block;margin-top:12px}
+  label.f:first-of-type{margin-top:0}
+  label.f span{display:block;font-size:13.5px;color:var(--mute);margin-bottom:4px}
+  input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#FAFCFA;color:var(--ink);outline:0}
+  input:focus{border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(111,162,127,.25)}
+  button:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+  .pay{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hint{font-size:13px;color:var(--mute);margin:10px 0 0}
+  .agree{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+  .agree input{width:24px;height:24px;flex:none;accent-color:var(--green);margin-top:2px}
+  .agree span{font-size:15px;font-weight:500}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+  .bar .in{max-width:448px;margin:0 auto}
+  .err{color:var(--warn);font-size:13.5px;min-height:20px;margin-bottom:4px;text-align:center}
+  .go{width:100%;font:inherit;font-size:17px;font-weight:700;letter-spacing:.08em;padding:14px;border:0;border-radius:14px;background:var(--green);color:#fff;cursor:pointer}
+  .go[disabled]{opacity:.55}
+  .done{display:none;padding:56px 24px;text-align:center}
+  .done svg{width:84px;height:84px}
+  .done h2{color:var(--green);font-size:24px;margin:16px 0 6px}
+  .done p{color:var(--mute);margin:0 0 6px;font-size:15px}
+  .done .sum{margin:20px auto;max-width:340px;background:#fff;border-radius:16px;padding:16px;text-align:left;font-size:14.5px;color:var(--ink)}
+  .done .sum div{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
+  .done .sum div:last-child{border:0}
+  .done .sum b{flex:none;width:64px;color:var(--mute);font-weight:500}
+  .done button{font:inherit;font-weight:600;padding:12px 22px;border-radius:12px;border:2px solid var(--green);background:#fff;color:var(--green);cursor:pointer;margin-top:6px}
+  details.more{margin:16px 16px 0;background:var(--paper);border-radius:18px;box-shadow:0 1px 2px rgba(28,66,51,.06);overflow:hidden}
+  details summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:700;color:var(--green)}
+  details summary::-webkit-details-marker{display:none}
+  details.more>summary{padding:15px 16px;font-size:16px}
+  details summary .n{font-weight:700;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--sage)}
+  details summary .chev{margin-left:auto;width:30px;height:30px;border-radius:50%;background:var(--sage);display:grid;place-items:center;flex:none}
+  details summary .chev svg{width:14px;height:14px}
+  details[open]>summary .chev svg{transform:rotate(180deg)}
+  details summary .t2{display:none}
+  details[open]>summary .t1{display:none}
+  details[open]>summary .t2{display:inline}
+  .cats{padding:0 16px 16px}
+  .cat{padding:12px 0 2px;border-top:1px solid var(--line)}
+  .cat h3{margin:0 0 8px;font-size:14.5px;color:var(--green);display:flex;justify-content:space-between;align-items:baseline}
+  .cat h3 span{font-size:12.5px;color:var(--mute);font-weight:500}
+  .pills{display:flex;flex-wrap:wrap;gap:6px}
+  .pills span{font-size:12.5px;line-height:1.5;padding:2px 9px;border-radius:99px;background:var(--sage);color:var(--ink)}
+  .pills span.f{background:#FBE9EC;color:#A23B55}
+  .pills span.m{background:#E6EEF8;color:#2F5C97}
+  .note{font-size:12px;color:var(--mute);margin:12px 0 0}
+  details.sub{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+  details.sub>summary{font-size:14.5px}
+  .set{margin-top:12px;padding:12px 14px;border-radius:14px;background:#FAFCFA;border:1px solid var(--line)}
+  .set h3{margin:0 0 6px;font-size:15px;color:var(--green);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .set h3 span{font-size:12.5px;color:var(--mute);font-weight:500;white-space:nowrap}
+  .set ul{margin:0;padding:0;list-style:none}
+  .set li{font-size:13.5px;padding:4px 0}
+  .set li b{display:block;color:var(--ink)}
+  .set li i{font-style:normal;color:var(--mute);font-size:12.5px}
+  .set .or{font-size:12px;color:var(--leaf);font-weight:700;padding-top:6px}
+  .bank{margin-top:12px;border-radius:14px;background:var(--sage);padding:6px 14px}
+  .bank div{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #C9D8CE;font-size:15px}
+  .bank div:last-child{border:0}
+  .bank b{flex:none;width:44px;font-size:13px;color:var(--mute);font-weight:500}
+  .bank span{font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;letter-spacing:.03em;user-select:all;-webkit-user-select:all;word-break:break-all}
+  .bank button{margin-left:auto;flex:none;font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;border:1.5px solid var(--green);background:#fff;color:var(--green);cursor:pointer}
+  .wrap{padding-bottom:128px}
+  details.more{background:var(--green);box-shadow:0 8px 18px rgba(28,66,51,.22)}
+  details.more>summary{color:#fff;padding:16px;font-size:18px;gap:12px}
+  details.more>summary .ico{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-items:center}
+  details.more>summary .ico svg{width:22px;height:22px}
+  details.more>summary .tx{display:flex;flex-direction:column;gap:2px;line-height:1.35}
+  details.more>summary .tx small{font-weight:400;font-size:12.5px;opacity:.85}
+  details.more>summary .chev{width:auto;height:34px;padding:0 12px 0 14px;border-radius:99px;background:#fff;display:flex;align-items:center;gap:4px;font-size:13.5px;color:var(--green)}
+  details.more>summary .chev::before{content:'展開'}
+  details.more[open]>summary .chev::before{content:'收起'}
+  details.more[open]{background:var(--paper);box-shadow:0 1px 2px rgba(28,66,51,.06)}
+  details.more[open]>summary{color:var(--green)}
+  details.more[open]>summary .ico{background:var(--sage)}
+  details.more[open]>summary .ico svg{stroke:var(--green)}
+  details.more[open]>summary .chev{background:var(--sage)}
+  details.sub{border-top:0;padding-top:0}
+  details.sub>summary{border:1.5px solid var(--green);border-radius:12px;padding:10px 12px 10px 16px}
+  #chosen{margin-top:12px}
+  #chosen .set{margin-top:0;border-color:var(--green);background:var(--sage)}
+  #chosen .set h3::before{content:'你選的是';font-size:12px;font-weight:500;color:var(--leaf);margin-right:8px}
+  #chosen .set h3{justify-content:flex-start}
+  #chosen .set h3 span{margin-left:auto}
+  .pick2{background:#fff;border:1.5px dashed var(--leaf)}
+  .bank{margin:0 0 14px}
+  #bankhint{margin:0 0 14px}
+  .payq{font-size:13.5px;color:var(--mute);margin:0 0 6px}
+  .step i.ok{background:var(--leaf)}
+  .prog{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+  .prog span{flex:1;height:5px;border-radius:99px;background:var(--line)}
+  .prog span.on{background:var(--leaf)}
+  .prog em{flex:none;font-style:normal;font-size:12.5px;color:var(--mute);min-width:70px;text-align:right}
+  .err{min-height:0;margin-bottom:6px}
+  .err:empty{display:none}
+  .wrap{padding-bottom:0;min-height:0}
+  .bar{position:static;max-width:480px;margin:0 auto;background:var(--bg);border:0;padding:20px 16px 220px}
+  .bar .in{max-width:none}
+  .err{font-size:14.5px;font-weight:700}
+  #toast{position:fixed;top:10px;left:16px;right:16px;max-width:448px;margin:0 auto;z-index:9;background:var(--warn);color:#fff;font-weight:700;font-size:15px;text-align:center;padding:12px 14px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+  body.sent .form,body.sent .bar{display:none}
+  body.sent .done{display:block}
+  @media (prefers-reduced-motion:no-preference){.gift,.seg button,.pay button{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="dna" viewBox="0 0 150 190" aria-hidden="true"><g fill="none" stroke="#9DBB8E" stroke-width="7" stroke-linecap="round"><path d="M40 0c0 48 70 47 70 95s-70 47-70 95"/><path d="M110 0c0 48-70 47-70 95s70 47 70 95"/></g><g stroke="#B9CFAB" stroke-width="4" stroke-linecap="round"><path d="M50 22h50M62 42h26M62 148h26M50 168h50M50 74h50M50 116h50"/></g></svg>
+    <div class="eyebrow">工作團隊親友限定，不能公開</div>
+    <h1>讀懂你的<br>身體說明書</h1>
+    <div class="sub">READY GEN 國民健康基因檢測・報名</div>
+  </header>
+  <div class="price"><span class="l">每份檢測</span><span class="r"><small>NT$</small>8,800</span></div>
+  <div class="facts"><div>180 項檢測</div><div>在家採集</div><div>12/10 截止</div></div>
+
+  <div class="form">
+    <div class="secret">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#B4452F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></svg>
+      <div><b>請勿轉傳、截圖、公開或發社群</b><span>這個連結只給收到邀請的你本人。家人要一起做，請每人各填一次。</span></div>
+    </div>
+
+    <details class="more" id="items">
+      <summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="3.500" cy="6" r="1"/><circle cx="3.500" cy="12" r="1"/><circle cx="3.500" cy="18" r="1"/></svg></span><span class="tx"><span class="t1">這 180 項會測什麼？</span><span class="t2">180 項檢測項目</span><small>營養、疾病與癌症風險、肌膚、飲食、睡眠、運動、天賦等 12 大類</small></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#1C4233" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></span></summary>
+      <div class="cats" id="cats"></div>
+    </details>
+
+    <section>
+      <div class="step"><i>1</i><h2>選一組好禮</h2><em>4 選 1</em></div>
+      <div class="gifts" id="gifts">
+        <button type="button" class="gift" data-g="skin" aria-pressed="false"><span class="tag">保養</span><span class="ck"></span><img alt="肌膚彈力組" src="data:image/webp;base64,UklGRjIBAABXRUJQVlA4ICYBAABQEQCdASqEALAAPulwslOpJiUio1M5+SAdCWlu3V/kqSAnpK9VckFJMAzd3d1wRZQVSxd3dYyPcZmW8p+fclVVVHjP1c1dGnkpcXdkg00kf3S7yEp55A3o7Bkz7oVbdtK1Hd2hVBkMRqNQY3Cikqju7BIII+1LZNiiOGN3ZwlBIciUkm7NyK0ojFBixc1Xmcpt9AAA/vEg+vWYNcGIvFEmFwFG0C3kKNZw5LHMMXqFSXfU9z5LyHyQDh6j0CE3ahiSt+ivgYajQ7B0kjzFqy3FI65OZ73rFzvyJN2P9SzpRE7QUIgvWy7wRLeQwwI/LVdggWOynCwImCrJtNe19yupYukTxjkNPzNR6EDFLGm44ztK0BUJDALaIihdAM214MPkLRJ0EAA="><div class="nm">肌膚彈力組</div><div class="ds">彈力新生精華液<br>＋ 潔膚乳或噴霧</div></button>
+        <button type="button" class="gift" data-g="eye" aria-pressed="false"><span class="tag">保養</span><span class="ck"></span><img alt="亮眼舒妍組" src="data:image/webp;base64,UklGRvwBAABXRUJQVlA4IPABAACQFACdASqEALAAPulssFMpKyoipdHJ4WAdCWkAFsyBkfLqQi0+YNuqryfLqQi0+YNuqryfLqP8kgy2c0wUgB6B2u2QJcqXmQ138FQ/D4nxYk3n6YiVoMO4thJU5lSXb1yZ7IKBr6CzJhOQbs8Mg5ZxaMpn/WKkvQfuZdfl5YjftUJJWHmuufG1AVpXJ2wPlTVb+AF1FcNDPTkqRVN/dmXLGgUmVL8EQIdP+5fAAAD+8fcAAAAAAuXi7UgtdwI+F8qFjLV1koWcNZmqenIftuq5gOHZ0cM3XSmIsP2mY+eQ/F6Ta7Tf3hIj3YoDEG/6ITqtkfD/4471T7Wqn2fQrM0aB2tuWfti8l9k8sHGcVM8h3kZOCmkUENfWryjQdrKatm59/oHGaX37gApR0hXNiY+0xZWoYHc7QPEgGnq+Irvn8g9S3M70iES4ohqNJGAnLFdZ3u7GjAPrR7LLzMrW9XQRXqRd3tmtl28FIs2E5/sjFzDYmAYnKp6ogE9JGaZ4jWBfIpG7rcd/DK9D6eHNlcOJOCkbzHmSU/d5061/33t/bKXzcwSMK+2spxRWc3oCLYljERrFLi4mwLTX1+fgWrqdkmvw3KneeMfnNO/C4DmyAY/+w6KQVK2b4p2S+wb0WGy5E++zrAFcpRNHKlPgAAA"><div class="nm">亮眼舒妍組</div><div class="ds">胜肽賦活亮眼霜<br>＋ 維他命 B3 精華</div></button>
+        <button type="button" class="gift" data-g="vital" aria-pressed="false"><span class="tag">健康</span><span class="ck"></span><img alt="日常活力組" src="data:image/webp;base64,UklGRpwEAABXRUJQVlA4IJAEAACwHQCdASqEALAAPulwrlIpJrMjpJW7SmAdCWMA1Tj7TXRrnpcwqfTKzvgbymNussjbZLa6MS4SX+kbbJbXRiXCS/dUimYltqDEOVJSXa4/9OMhRaXVSrSDV215x1wFkPAfCxyyYzpCjqHo2E9lskdHqArJjuEJxiTADuznCggmP1QFdc3ofJIh6X7NtAOnvt6QT3GjdW5KlqyHUKoFZTIY9bcJvn2Qq99pJvPM6VfVJLrIybNedfcnfhD1Wog4vzufMpJpX4o8ouNgvGrdESsvlicq7Xq2ESsylQwwP/lM7a7Cn4Aw4fgZxgcOHaNytHrx5zHFQBAA/vSfXAMcAAAAAAHz42/dEWYNEU57Bw8rkpey7NTTZWmFtrRiLQ2tXE21NhNEXeo2Ow6et2FJNdRTrMKieZvhUnej7VfUmHHJVas1LEuvJYjVF/B2NcjS00wNa9s9YyJ7eGUTx3XNNhwtcSz2/UZiGffeAtuWXRKlwI+IKn2eJ8e7i9U6T0u++XS2q9aJ1h/MuQnHkmSbHplrvLBKHqohRb8XRupEP0idTuQDILWfvA1dHaoBfkMlRd48jA8GbIJzg/Q6Vfm6xBeCkMmgPGoHL+Vz/C50CdQEm5jeyh8qV60oZryqw3PNoxQ7p8gpLDuasJ4XVzjUVVbhiYTuW5F9xNQkNdaYdbHSDcMQAHIU0uQ6higIIcLlBaERcYPvN+yjc/Ye9vauHxcuOidLCVi9fIIAL+SSrENXtfiwKugV060ir51GHuDDItnHjIiZkuqqR1PwJujLSKd7T3DG1BvNMGzzZM4SnTsu9bEsLrltWrUX/09zzTP1HRCIsLVMfdqMROZhOoKfz0up+4kOUycR7+RPPNSAKqql66sYWReF/7qSl7Rk8VtF9I0GESWmJATmOm5hfsR80gvsLwF+dunZey0yInynHCWylnGwWWTnkKfEyaYjn/Tnwyb62G+OuXqTQC3AfKNFVjDZN53MCnDnwL7ql/VO2ib8pJ60MurX3o+kvABqwQmLfzrTgYLl9psmfJRFmX+XkdtBB/fANV9YVA9zcpZwH7802trR2kkmTnxiWo0H/+5XtlMl3Juv62Aajk82mnlEE1ODM1KhKaXq3fsaYhcRZ/ZoYX/lX8/3A+u3CoZoVLWVhkInp2UeWablDMR5iMSD/uIFSV9eIjIo4iRZCk1pREzdG7G/YUk54XWPuPu/ygSbYaXpWZDMXVGTTHo/s35AJub/TJ6DjhtB7yZ2uT+XkDOWMY2NF4X/4Y3rUJtkVRXP2vIkvq2L16Uco8YY5+CTsEQVMCWYBmOErBcftKaOa3yfPxyWGLP+69iH8G+F5V7B0H4X4yQf5Xj5IRBDCM2fVyEg/8sDBdbWvSbI8nkuSfWjrbWKP1El7XW0RAMQBVh7lLHWiyHGgwpf/ngxMvFJsaYfeXvXBojv4Ua1I0wdOTKpjx2OEL0NPeRmAXnnUwBu3gXTlF0goviuY/VVZq2q6QICahaTNW4gav3412QTXHuDseg/d0FGOFyusqlwif5bUOk9VvbviJOMQ5EZL2LwqAAA"><div class="nm">日常活力組</div><div class="ds">蝦紅素膠囊<br>＋ NMN 或 NAD+ 果凍</div></button>
+        <button type="button" class="gift" data-g="trip" aria-pressed="false"><span class="tag">健康</span><span class="ck"></span><img alt="出國保平安組" src="data:image/webp;base64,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"><div class="nm">出國保平安組</div><div class="ds">每日精選隨身包<br>＋ 紫錐菊膠囊</div></button>
+      </div>
+      <div id="chosen" hidden></div>
+      <div class="pick2" id="pick2" hidden>
+        <p id="pick2t"></p>
+        <div class="seg" id="seg"></div>
+      </div>
+      <details class="sub" id="sets">
+        <summary><span class="t1">看 4 組好禮內容</span><span class="t2">收起好禮內容</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="#1C4233" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></span></summary>
+        <div class="set"><h3>肌膚彈力組<span>價值 3,805 元起</span></h3><ul>
+          <li><b>彈力新生精華液 60ml</b><i>法國 SEPPIC 北極翼藻萃取、植物 A 醇</i></li>
+          <li class="or">下面 2 選 1</li>
+          <li><b>絲晶深層潔膚乳 240ml</b><i>椰子來源的溫和清潔成分，加蘆薈、洋甘菊</i></li>
+          <li><b>活顏保濕噴霧 32ml</b><i>淡淡的玫瑰香，酵母來源的保濕成分</i></li></ul></div>
+        <div class="set"><h3>亮眼舒妍組<span>價值 3,295 元</span></h3><ul>
+          <li><b>胜肽賦活亮眼霜 14g</b><i>附沁涼按摩棒，無香精也無精油</i></li>
+          <li><b>維他命 B3 精華 30ml</b><i>主成分菸鹼醯胺，加尿囊素、蘆薈</i></li></ul></div>
+        <div class="set"><h3>日常活力組<span>價值 3,470 元起</span></h3><ul>
+          <li><b>蝦紅素膠囊 30 份</b><i>日本富士化學的 AstaReal 蝦紅素</i></li>
+          <li class="or">下面 2 選 1</li>
+          <li><b>NMN 膠囊 30 份</b><i>台灣買不到，從香港訂</i></li>
+          <li><b>NAD+ 果凍 30 包</b><i>全素，冰過更好吃</i></li></ul></div>
+        <div class="set"><h3>出國保平安組<span>價值 3,765 元</span></h3><ul>
+          <li><b>每日精選隨身包 30 包</b><i>1 包有 OPC-3、綜合維生素、等滲鈣、蔬果精華 4 種</i></li>
+          <li><b>紫錐菊膠囊 30 份</b><i>紫錐菊加靈芝、維生素 C、鋅（大人吃）</i></li></ul></div>
+      </details>
+    </section>
+
+    <section>
+      <div class="step"><i>2</i><h2>收件資料</h2></div>
+      <label class="f" for="name"><span>收件人姓名</span><input id="name" type="text" autocomplete="name" maxlength="40"></label>
+      <label class="f" for="phone"><span>收件人電話</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="09xxxxxxxx"></label>
+      <label class="f" for="address"><span>收件人地址</span><input id="address" type="text" autocomplete="street-address" maxlength="200"></label>
+      <label class="f" for="email"><span>Email</span><input id="email" type="email" inputmode="email" autocomplete="email" maxlength="120"></label>
+    </section>
+
+    <section>
+      <div class="step"><i>3</i><h2>匯款 8,800 元</h2></div>
+      <div class="pay" id="pay">
+        <button type="button" data-p="1" aria-pressed="false">已轉帳</button>
+        <button type="button" data-p="0" aria-pressed="false">尚未轉帳<br>12/10 前完成</button>
+      </div>
+      <label class="f" for="last5" id="last5w" hidden style="margin-top:12px"><span>你的匯款帳號末五碼（方便對帳）</span><input id="last5" type="tel" inputmode="numeric" maxlength="5" placeholder="5 位數字"></label>
+      <div class="bank" id="bank" hidden>
+        <div><b>銀行</b><span id="bk1"></span></div>
+        <div><b>戶名</b><span id="bk2"></span></div>
+        <div><b>帳號</b><span id="bk3"></span><button type="button" id="bkc">複製</button></div>
+        <div><b>金額</b><span>8,800 元</span></div>
+      </div>
+      <p class="hint" id="bankhint">匯款帳號請看 Bebe 私訊給你的訊息。</p>
+    </section>
+
+    <section>
+      <label class="agree" for="agree"><input id="agree" type="checkbox"><span>我了解這是親友限定方案，不會轉傳連結、公開或發社群</span></label>
+    </section>
+  </div>
+
+  <div class="done" id="done">
+    <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#EAF2EC"/><path d="M26 43l11 11 21-23" fill="none" stroke="#1C4233" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2>報名完成</h2>
+    <p>Bebe 已經收到你的資料。</p>
+    <p>一樣幫忙保密，謝謝你。</p>
+    <div class="sum" id="sum"></div>
+    <button type="button" id="again">家人也要做？再填一份</button>
+  </div>
+</div>
+
+<div id="toast" role="status" hidden></div>
+<div class="bar"><div class="in"><div class="prog" id="prog"><span></span><span></span><span></span><span></span><em id="progt"></em></div><div class="err" id="err" role="alert"></div><button class="go" id="go" type="button">送出報名</button></div></div>
+
+<script>
+(function(){
+  var SUB={skin:{t:'精華液之外，再選 1 樣',o:[['絲晶深層潔膚乳 240ml','肌膚彈力組（精華液＋絲晶深層潔膚乳）'],['活顏保濕噴霧 32ml','肌膚彈力組（精華液＋活顏保濕噴霧）']]},
+           vital:{t:'蝦紅素之外，再選 1 樣',o:[['NMN 膠囊 30 份','日常活力組（蝦紅素＋NMN 膠囊）'],['NAD+ 果凍 30 包','日常活力組（蝦紅素＋NAD+ 果凍）']]}};
+  var FIX={eye:'亮眼舒妍組',trip:'出國保平安組'};
+  var st={group:null,gift:'',paid:null};
+  function $(id){return document.getElementById(id)}
+  function each(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn)}
+  var err=$('err');
+
+  each('#gifts .gift',function(b){b.addEventListener('click',function(){
+    st.group=b.getAttribute('data-g'); st.gift=FIX[st.group]||'';
+    each('#gifts .gift',function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    var s=SUB[st.group], box=$('pick2'), seg=$('seg');
+    seg.textContent='';
+    if(!s){box.hidden=true;return}
+    $('pick2t').textContent=s.t; box.hidden=false;
+    s.o.forEach(function(o){var k=document.createElement('button');k.type='button';k.textContent=o[0];k.setAttribute('aria-pressed','false');
+      k.addEventListener('click',function(){st.gift=o[1];each('#seg button',function(x){x.setAttribute('aria-pressed',x===k?'true':'false')});err.textContent=''});
+      seg.appendChild(k)});
+    err.textContent='';
+  })});
+
+  each('#pay button',function(b){b.addEventListener('click',function(){
+    st.paid=b.getAttribute('data-p')==='1';
+    each('#pay button',function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    $('last5w').hidden=!st.paid; err.textContent='';
+  })});
+
+  ['phone','last5'].forEach(function(id){$(id).addEventListener('input',function(e){e.target.value=e.target.value.replace(/\D/g,'')})});
+
+  function fail(msg,el){err.textContent=msg; var t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(fail.t); fail.t=setTimeout(function(){t.hidden=true},3500); if(el){el.scrollIntoView({block:'center',behavior:'smooth'}); if(el.focus) try{el.focus({preventScroll:true})}catch(_){}} return null}
+  function collect(){
+    var d={name:$('name').value.trim(),phone:$('phone').value.trim(),address:$('address').value.trim(),email:$('email').value.trim(),
+           gift:st.gift,paid:st.paid===true,last5:$('last5').value.trim(),agree:$('agree').checked};
+    if(!st.group) return fail('請先選一組好禮',$('gifts'));
+    if(!d.gift) return fail('這組還要再選 1 樣',$('pick2'));
+    if(!d.name) return fail('請填收件人姓名',$('name'));
+    if(d.phone.length<8) return fail('請填正確的電話',$('phone'));
+    if(!d.address) return fail('請填收件人地址',$('address'));
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return fail('請填正確的 Email',$('email'));
+    if(st.paid===null) return fail('請選是否已轉帳',$('pay'));
+    if(d.paid && d.last5.length!==5) return fail('請填匯款帳號末五碼（5 位數字）',$('last5'));
+    if(!d.agree) return fail('請勾選保密確認',$('agree'));
+    return d;
+  }
+  function row(k,v){var r=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=k;s.textContent=v;r.appendChild(b);r.appendChild(s);return r}
+  function done(d){
+    var sum=$('sum'); sum.textContent='';
+    sum.appendChild(row('收件人',d.name)); sum.appendChild(row('好禮',d.gift)); sum.appendChild(row('匯款',d.paid?'已轉帳（末五碼 '+d.last5+'）':'尚未轉帳，12/10 前完成'));
+    document.body.classList.add('sent'); window.scrollTo(0,0);
+  }
+  var CATS=[
+   ['營養需求','維他命A,維他命B1,維他命B2,維他命B3,維他命B6,葉酸,維他命B12,維他命C,維他命D,維他命E,維他命K,鋅,碘,鉻,鉀,鐵,鎂,鈣,硒,輔酶Q10,omega-3 (ALA),omega-3 (DHA),omega-3 (EPA),玻尿酸,神經醯胺,精胺酸,酪胺酸,玉米黃質'],
+   ['飲食敏感','酒精敏感度,酒精臉紅反應,咖啡因敏感度,茶鹼敏感度,脂肪敏感度,碳水化合物敏感度,乳糖不耐受度,甜食偏好度,香菜氣味敏感度,蝦,堅果,雞蛋,加工肉類,小麥製品,高鹽飲食'],
+   ['運動健康','耐力,抵抗疲勞的能力,乳酸的清除,乳酸的形成,運動產生的肌肉抽筋,攝氧效率,爆發力,肌肉耐勞度提升,膝蓋前交叉韌帶受傷風險,跟腱受傷風險,腰椎間盤受傷風險'],
+   ['肌膚健康','肌膚年齡,青春痘風險,糖基化風險,皺紋形成風險,妊娠紋形成風險♀,皮膚瘀青傾向,蟹足腫風險,皮膚排毒能力,肌膚補水能力,肌膚美白能力,紫外線引起老化的傾向,色素沉澱風險,曬傷風險,抵禦日曬斑能力,抵禦老年斑能力,膠原蛋白保持能力,蕁麻疹'],
+   ['天賦／個性潛質','數字記憶能力,空間記憶能力,情境記憶能力,語文記憶能力,絕對音準能力,逆境領導能力,情感共鳴能力,獨處自足能力,情感表達能力,食慾控制能力,情緒韌性,抗情緒性暴食傾向,內在安定感,社交自信度,開拓進取性,目標專注力,獨立思辨傾向,外向性潛質,多元探索傾向,互助共融傾向,抗囤積傾向'],
+   ['睡眠健康','睡眠品質,深度睡眠,睡眠呼吸中止症風險,失眠傾向'],
+   ['身體特徵','體味（狐臭）,頭髮髮質厚度,疼痛敏感度,多汗症傾向,胖瘦體質,體重反彈,壓力引起肥胖'],
+   ['環境污染敏感','工業煙氣,汽機車污染敏感度,二手煙敏感度,農藥敏感度,清潔劑,夜間工作,尼古丁代謝,尼古丁依賴,塵蟎,貓,狗'],
+   ['養生長壽','更年期♀,APOE分型,發炎反應,新陳代謝反應,血脂異常,氧化壓力風險,排毒：十字花科蔬菜需求,排毒：毒素產生速度'],
+   ['都市健康風險','高膽固醇傾向,高血壓,非酒精性脂肪肝,肥胖症,中風,氣喘,過敏性鼻炎,骨質疏鬆,胃食道逆流,過敏,注意力缺陷多動障礙 (ADHD)'],
+   ['疾病風險','年齡相關性黃斑變性,1型糖尿病,2型糖尿病,僵直性脊椎炎,雄激素性脫髮♂,慢性牙周炎,痛風,胰島素抗阻,腸躁症,腎結石,早發性心肌梗死,類風濕性關節炎,高甘油三脂血症,冠狀動脈心臟病,多囊性卵巢症候群♀,阿茲海默症,帕金森氏症,偏頭痛,牙齦炎,妊娠糖尿病♀,抑鬱症,骨關節炎,膽結石,心源性猝死,白內障,念珠菌感染風險,肝炎病毒感染風險,幽門螺旋桿菌感染風險,人類乳頭瘤病毒感染風險♂'],
+   ['癌症風險','乳腺癌♀,大腸直腸癌,肝癌,肺癌,胰腺癌,前列腺癌♂,胃癌,口腔癌,食道癌,卵巢癌♀,血癌,鼻咽癌,子宮內膜癌♀,神經膠質瘤,睪丸癌♂,甲狀腺癌,皮膚癌,子宮肌瘤♀']];
+  (function(){
+    var box=$('cats');
+    CATS.forEach(function(c){
+      var items=c[1].split(','), d=document.createElement('div'), h=document.createElement('h3'), n=document.createElement('span'), p=document.createElement('div');
+      d.className='cat'; p.className='pills'; h.textContent=c[0]; n.textContent=items.length+' 項'; h.appendChild(n);
+      items.forEach(function(t){var s=document.createElement('span'), g=t.slice(-1); if(g==='♀')s.className='f'; if(g==='♂')s.className='m'; s.textContent=(g==='♀'||g==='♂')?g+' '+t.slice(0,-1):t; p.appendChild(s)});
+      d.appendChild(h); d.appendChild(p); box.appendChild(d);
+    });
+    var note=document.createElement('p'); note.className='note';
+    note.textContent='♀ 女性專屬項目　♂ 男性專屬項目。顯示項目依性別與系統產出為準；檢測結果供健康管理參考，非屬醫療診斷行為。';
+    box.appendChild(note);
+  })();
+  var API='https://script.google.com/macros/s/AKfycbzsUc2XZMSpGpwUWoZ-Nw9bXzadSQ8h9LQ2BsnkfGw_VitfQvLb0nNEbSUNQf0dljuBZA/exec';
+  var GS=!!(window.google&&google.script&&google.script.run);
+  function showPay(b){
+    if(!b||!b.account) return;
+    $('bk1').textContent=b.bank||''; $('bk2').textContent=b.name||''; $('bk3').textContent=b.account;
+    $('bank').hidden=false; $('bankhint').hidden=true;
+  }
+  if(GS){ google.script.run.withSuccessHandler(showPay).getPayInfo(); }
+  else { fetch(API+'?api=pay').then(function(r){return r.json()}).then(showPay).catch(function(){}); }
+  $('bkc').addEventListener('click',function(){
+    var b=$('bkc'), t=$('bk3').textContent;
+    function ok(){b.textContent='已複製'; setTimeout(function(){b.textContent='複製'},1500)}
+    function sel(){try{var r=document.createRange(); r.selectNodeContents($('bk3')); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); if(document.execCommand('copy')) ok(); else b.textContent='請長按複製'}catch(_){b.textContent='請長按複製'}}
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,sel)} else sel() }catch(_){sel()}
+  });
+  (function(){
+    var keys=['skin','eye','vital','trip'];
+    each('#sets .set',function(el,i){el.setAttribute('data-s',keys[i])});
+    each('#gifts .gift',function(b){b.addEventListener('click',function(){
+      var src=document.querySelector('#sets .set[data-s="'+b.getAttribute('data-g')+'"]'), box=$('chosen');
+      box.textContent=''; if(src){box.appendChild(src.cloneNode(true)); box.hidden=false}
+    })});
+    var pay=$('pay'), sec=pay.parentNode, q=document.createElement('p');
+    q.className='payq'; q.textContent='匯好了嗎？';
+    sec.insertBefore($('bank'),pay); sec.insertBefore($('bankhint'),pay); sec.insertBefore(q,pay);
+  })();
+  function prog(){
+    var em=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    var d=[!!st.gift,
+           !!($('name').value.trim()&&$('phone').value.trim().length>=8&&$('address').value.trim()&&em.test($('email').value.trim())),
+           st.paid!==null&&(!st.paid||$('last5').value.trim().length===5),
+           $('agree').checked];
+    var n=0, bars=document.querySelectorAll('#prog span'), nums=document.querySelectorAll('.step i');
+    d.forEach(function(x,i){ if(x)n++; bars[i].className=x?'on':''; if(nums[i]){nums[i].className=x?'ok':''; nums[i].textContent=x?'✓':String(i+1)} });
+    $('progt').textContent=n===4?'可以送出了':'完成 '+n+' / 4';
+  }
+  document.addEventListener('input',prog);
+  document.addEventListener('change',prog);
+  document.addEventListener('click',function(){setTimeout(prog,0)});
+  prog();
+  var go=$('go');
+  go.addEventListener('click',function(){
+    var d=collect(); if(!d) return;
+    err.textContent=''; go.disabled=true; go.textContent='送出中…';
+    function back(){go.disabled=false; go.textContent='送出報名'}
+    if(!GS){
+      fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+        .then(function(r){return r.json()})
+        .then(function(res){back(); if(res&&res.ok) done(d); else fail(((res&&res.error)||'送出失敗')+'，請再試一次')})
+        .catch(function(){back(); fail('送出失敗，請檢查網路後再試一次')});
+      return;
+    }
+    google.script.run.withSuccessHandler(function(){back(); done(d)})
+      .withFailureHandler(function(e){back(); err.textContent=(e&&e.message?e.message.replace(/^Error:\s*/,''):'送出失敗')+'，請再試一次'})
+      .submitSignup(d);
+  });
+  $('again').addEventListener('click',function(){
+    st.group=null; st.gift=''; 
+    each('#gifts .gift',function(x){x.setAttribute('aria-pressed','false')}); $('pick2').hidden=true; $('chosen').hidden=true;
+    $('name').value=''; $('agree').checked=false;
+    document.body.classList.remove('sent'); window.scrollTo(0,0);
+  });
+})();
+</script>
+</body>
+</html>
